@@ -202,6 +202,9 @@ GameObject:
   - component: {fileID: 3851396061638175623}
   - component: {fileID: 8428159656452816199}
   - component: {fileID: 267763777827327582}
+  - component: {fileID: 6231502510061459398}
+  - component: {fileID: 6898900098828654581}
+  - component: {fileID: 2184328240693225536}
   - component: {fileID: 9195688322400035007}
   - component: {fileID: 5233162499584898402}
   m_Layer: 0
@@ -364,6 +367,58 @@ MonoBehaviour:
   _acceleration: 18
   _maxSpeed: 12
   _turnSpeed: 540
+--- !u!114 &6231502510061459398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7086595820496066978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e80a4561c870d848add5e3395deb236, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 9195688322400035007}
+  _networkObjectCache: {fileID: 0}
+  _defaultMaxHealth: 100
+--- !u!114 &6898900098828654581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7086595820496066978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efcdeeaf6d9beb84592f26940c5522d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldComponent
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 9195688322400035007}
+  _networkObjectCache: {fileID: 0}
+  _defaultMaxShield: 100
+  _defaultRegenDelay: 5
+  _defaultRegenPerSecond: 10
+--- !u!114 &2184328240693225536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7086595820496066978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15e479325f2855f4f92d7141333a91eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnergyComponent
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 9195688322400035007}
+  _networkObjectCache: {fileID: 0}
+  _defaultMaxEnergy: 100
+  _defaultRegenPerSecond: 10
+  _defaultRegenDelay: 1
 --- !u!114 &9195688322400035007
 MonoBehaviour:
   m_ObjectHideFlags: 0
