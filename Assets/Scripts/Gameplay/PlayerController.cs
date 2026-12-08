@@ -8,6 +8,8 @@ public class PlayerController : NetworkBehaviour
      [Header("References")]
      [SerializeField] private PlayerInputReader _inputReader;
      [SerializeField] private MovementComponent _movementComponent;
+     
+     // Add Component references here
      [SerializeField] private Transform _crosshairTransform;
      [SerializeField] private Transform _cameraTargetTransform;
 
@@ -37,7 +39,7 @@ public class PlayerController : NetworkBehaviour
                _inputReader.OnAttackTriggered += HandleAttack;
           }
      }
-
+     
      public override void OnStopClient()
      {
           base.OnStopClient();
@@ -50,6 +52,7 @@ public class PlayerController : NetworkBehaviour
 
           Vector2 moveInput = _inputReader.MoveInput;
           Vector3 aimWorldPos = UpdateCrosshairPosition(_inputReader.LookInput);
+          UpdateCameraTarget(aimWorldPos);
 
           Vector3 aimDirection = aimWorldPos - transform.position;
           aimDirection.z = 0f;
@@ -57,6 +60,8 @@ public class PlayerController : NetworkBehaviour
           else aimDirection = transform.up;
 
           // Pass on these inputs to movement component once set up
+          _movementComponent.SetMoveInput(moveInput);
+          _movementComponent.SetAimDirection(aimDirection);
      }
 
      private Vector3 UpdateCrosshairPosition(Vector2 lookInput)
