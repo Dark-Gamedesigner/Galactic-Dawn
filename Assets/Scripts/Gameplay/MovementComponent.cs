@@ -28,6 +28,13 @@ public class MovementComponent : NetworkBehaviour
           aimDirection.z = 0f;
           if(aimDirection.sqrMagnitude > 0.001f) _aimDirection = aimDirection.normalized;
      }
+
+     public void ServerSetInput(Vector2 moveInput, Vector3 aimDirection)
+     {
+          if (!IsServerInitialized) return;
+          SetMoveInput(moveInput);
+          SetAimDirection(aimDirection);   
+     }
      private void FixedUpdate()
      {
           if (!IsServerInitialized) return;

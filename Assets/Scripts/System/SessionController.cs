@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using FishNet.Managing;
 using FishNet.Managing.Scened;
-using FishNet.Managing.Transporting;
 using FishNet.Transporting;
 
 public class SessionController : MonoBehaviour
@@ -125,7 +124,7 @@ public class SessionController : MonoBehaviour
     #endregion
 
 
-    #region Scene Maangement
+    #region Scene Management
     public void LoadAdditiveScene(string sceneName)
     {
         if (!CanServerManageScene() || string.IsNullOrWhiteSpace(sceneName)) return;
@@ -157,15 +156,18 @@ public class SessionController : MonoBehaviour
     private void LoadScene(string sceneName, bool additive)
     {
         if (_networkManager == null || string.IsNullOrWhiteSpace(sceneName)) return;
-        SceneLoadData sld = new();
+        SceneLoadData sld = new(sceneName)
         {
             ReplaceScenes = additive ? ReplaceOption.None : ReplaceOption.All
         };
+
         _networkManager.SceneManager.LoadGlobalScenes(sld);
     }
     private void UnloadScene(string sceneName)
     {
-        
+        if (_networkManager == null || string.IsNullOrWhiteSpace(sceneName)) return;
+        SceneUnloadData sud = new(sceneName);
+        _networkManager.SceneManager.UnloadGlobalScenes(sud);
     }
     private bool CanServerManageScene()
     {

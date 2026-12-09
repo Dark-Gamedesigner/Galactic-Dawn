@@ -1,5 +1,6 @@
 using UnityEngine;
 using FishNet.Object;
+using System;
 
 [RequireComponent(typeof(PlayerInputReader))]
 [RequireComponent(typeof(MovementComponent))]
@@ -12,12 +13,12 @@ public class PlayerController : NetworkBehaviour
      // Add Component references here
      [SerializeField] private Transform _crosshairTransform;
      [SerializeField] private Transform _cameraTargetTransform;
+     [SerializeField] private Behaviour _playerCamera;
 
      [Header("Crosshair Settings")]
      [SerializeField][Range(0f, 1f)] private float _cameraLeadWeight = 0.25f;
      [SerializeField] private float _maxCrosshairDistance = 6f;
      private Camera _mainCamera;
-
      private void Awake()
      {
           if (_inputReader == null) _inputReader = GetComponent<PlayerInputReader>();
@@ -26,12 +27,14 @@ public class PlayerController : NetworkBehaviour
      public override void OnStartClient()
      {
           base.OnStartClient();
+          // Assign camera
+          if (_playerCamera != null) _playerCamera.enabled = IsOwner;
           if (!IsOwner)
           {
                enabled = false;
                return;
           }
-          // Assign camera
+
           _mainCamera = Camera.main;
 
           if (_inputReader != null)
@@ -60,10 +63,14 @@ public class PlayerController : NetworkBehaviour
           else aimDirection = transform.up;
 
           // Pass on these inputs to movement component once set up
-          _movementComponent.SetMoveInput(moveInput);
-          _movementComponent.SetAimDirection(aimDirection);
+          ServerSetInput(moveInput, aimDirection);
      }
 
+     [ServerRpc]
+     private void ServerSetInput(Vector2 moveInput, Vector3 aimDirection)
+     {
+          _movementComponent.ServerSetInput(moveInput, aimDirection);
+     }
      private Vector3 UpdateCrosshairPosition(Vector2 lookInput)
      {
           if (_mainCamera == null) _mainCamera = Camera.main;
@@ -87,6 +94,7 @@ public class PlayerController : NetworkBehaviour
 
           return targetPos;
      }
+     
      private void UpdateCameraTarget(Vector3 aimWorldPos)
      {
           if (_cameraTargetTransform == null) return;
@@ -100,9 +108,10 @@ public class PlayerController : NetworkBehaviour
           targetPos.z = _cameraTargetTransform.position.z;
           _cameraTargetTransform.position = targetPos;
      }
+
+     [ServerRpc]
      private void HandleAttack()
      {
           // Pass on to shooting component once set up
      }
-
 }
