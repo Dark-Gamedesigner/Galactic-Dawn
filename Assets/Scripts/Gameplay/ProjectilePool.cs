@@ -8,6 +8,6 @@ public class ProjectilePool : NetworkBehaviour
     private NetworkObject _laserPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start(){
-        InstanceFinder.NetworkManager.CacheObjects(_laserPrefab, 200, asServer:true);
+        InstanceFinder.NetworkManager.CacheObjects(_laserPrefab, 50, asServer:true);
     }
 }

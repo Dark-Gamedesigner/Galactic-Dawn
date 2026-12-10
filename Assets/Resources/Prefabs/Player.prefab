@@ -187,6 +187,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3605681302402060765}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5787334471713403163
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3393540841439749581}
+  m_Layer: 0
+  m_Name: ProjectileSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3393540841439749581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5787334471713403163}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3605681302402060765}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7086595820496066978
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,6 +238,7 @@ GameObject:
   - component: {fileID: 2184328240693225536}
   - component: {fileID: 9195688322400035007}
   - component: {fileID: 5233162499584898402}
+  - component: {fileID: 6619280330369320543}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -231,6 +263,7 @@ Transform:
   - {fileID: 3422329699937894658}
   - {fileID: 2882276819065224146}
   - {fileID: 389631358394468225}
+  - {fileID: 3393540841439749581}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6135126090739968291
@@ -330,6 +363,7 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 0}
   _inputReader: {fileID: 8428159656452816199}
   _movementComponent: {fileID: 267763777827327582}
+  _shootComponent: {fileID: 0}
   _crosshairTransform: {fileID: 2882276819065224146}
   _cameraTargetTransform: {fileID: 3422329699937894658}
   _cameraLeadWeight: 0.25
@@ -503,6 +537,27 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 48
   m_CollisionDetection: 0
+--- !u!114 &6619280330369320543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7086595820496066978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae462ce3e7ff2040bb1281e510bd32a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootComponent
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 9195688322400035007}
+  _networkObjectCache: {fileID: 0}
+  projectilePrefab: {fileID: -4773873697978358625, guid: cc37bc98d98663343a34aa2a097f4150, type: 3}
+  hitLayer:
+  - serializedVersion: 2
+    m_Bits: 64
+  - serializedVersion: 2
+    m_Bits: 128
 --- !u!1001 &394325575276714093
 PrefabInstance:
   m_ObjectHideFlags: 0

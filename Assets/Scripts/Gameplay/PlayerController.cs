@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using FishNet.Object;
 
@@ -8,7 +9,8 @@ public class PlayerController : NetworkBehaviour
      [Header("References")]
      [SerializeField] private PlayerInputReader _inputReader;
      [SerializeField] private MovementComponent _movementComponent;
-     
+     [SerializeField] private ShootComponent _shootComponent;
+
      // Add Component references here
      [SerializeField] private Transform _crosshairTransform;
      [SerializeField] private Transform _cameraTargetTransform;
@@ -22,6 +24,7 @@ public class PlayerController : NetworkBehaviour
      {
           if (_inputReader == null) _inputReader = GetComponent<PlayerInputReader>();
           if (_movementComponent == null) _movementComponent = GetComponent<MovementComponent>();
+          if (_shootComponent == null) _shootComponent = GetComponent<ShootComponent>();
      }
      public override void OnStartClient()
      {
@@ -62,6 +65,7 @@ public class PlayerController : NetworkBehaviour
           // Pass on these inputs to movement component once set up
           _movementComponent.SetMoveInput(moveInput);
           _movementComponent.SetAimDirection(aimDirection);
+          
      }
 
      private Vector3 UpdateCrosshairPosition(Vector2 lookInput)
@@ -102,7 +106,7 @@ public class PlayerController : NetworkBehaviour
      }
      private void HandleAttack()
      {
-          // Pass on to shooting component once set up
+          _shootComponent.ExecuteShot();
      }
 
 }

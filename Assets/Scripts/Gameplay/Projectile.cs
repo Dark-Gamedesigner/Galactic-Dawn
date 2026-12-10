@@ -1,20 +1,19 @@
-using FishNet.Demo.AdditiveScenes;
 using FishNet.Object;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Projectile : NetworkBehaviour
 {
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
+    public override void OnStartClient(){
+        if (IsOwner) GetComponent<Projectile>().enabled = true;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+    public void IgnoreCollider(){
+        Collider colliderPlayer = GetComponent<Collider>();
+        Collider colliderProjectile = GetComponent<Collider>();
+        if (IsOwner){
+            if (colliderProjectile != null && colliderPlayer != null){
+                Physics.IgnoreCollision(colliderProjectile, colliderPlayer);
+            }
+        }
     }
 }
