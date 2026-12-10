@@ -454,16 +454,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d1a4a488eb6e845b158ce2dbd866e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerPanel
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 0}
-  _networkObjectCache: {fileID: 0}
-  _playerNameText: {fileID: 6702145826930259172}
-  _stateText: {fileID: 4653217068930451025}
+  _nameText: {fileID: 6702145826930259172}
+  _statusText: {fileID: 4653217068930451025}
   _shipImage: {fileID: 1286647252558292219}
   _readyButton: {fileID: 949102790240222424}
-  _emptyColor: {r: 1, g: 1, b: 1, a: 0.33333334}
-  _notReadyColor: {r: 0.95, g: 0.75, b: 0.25, a: 1}
+  _readyButtonLabel: {fileID: 533589265453551951}
+  _emptySlotName: Open Slot
+  _emptySlotStatus: Waiting...
   _readyColor: {r: 0.3, g: 0.95, b: 0.45, a: 1}
+  _notReadyColor: {r: 0.95, g: 0.75, b: 0.25, a: 1}
+  _emptyColor: {r: 1, g: 1, b: 1, a: 0.33333334}
 --- !u!1 &8076313962882082556
 GameObject:
   m_ObjectHideFlags: 0

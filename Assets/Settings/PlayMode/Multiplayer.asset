@@ -22,7 +22,7 @@ MonoBehaviour:
     - Main Editor|0_deploy
     m_Role: 3
     m_PlayerTag: 
-    m_InitialScene: {fileID: 102900000, guid: 7a56ba86804390a43a3fd36d8c5b8833, type: 3}
+    m_InitialScene: {fileID: 102900000, guid: a92c4f87d4cc36b4fbd2d3fa05bfb774, type: 3}
   m_EditorInstances:
   - Name: Player 2
     <CorrespondingNodeId>k__BackingField: Player 2|1_run

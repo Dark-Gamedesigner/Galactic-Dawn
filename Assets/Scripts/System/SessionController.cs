@@ -26,6 +26,7 @@ public class SessionController : MonoBehaviour
     #region Initialization
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
         if (_networkManager == null) FindFirstObjectByType<NetworkManager>();
     }
     private void OnEnable()
@@ -65,20 +66,18 @@ public class SessionController : MonoBehaviour
             case LocalConnectionState.Starting:
                 OnStatusChanged?.Invoke("Connecting...");
                 break;
+
             case LocalConnectionState.Started:
                 OnStatusChanged?.Invoke("Connected.");
-                if (CanServerManageScene())
+                if (CanServerManageScene() && !string.IsNullOrWhiteSpace(_lobbyScene))
                 {
-                    if (_autoEnterLobbyOnStart && !string.IsNullOrWhiteSpace(_lobbyScene))
-                        EnterLobby();
-                    else if (!string.IsNullOrWhiteSpace(_gameplayScene))
-                        StartGame();
+                    EnterLobby();
                 }
                 break;
-            
+
             case LocalConnectionState.Stopped:
                 _isStartingHost = false;
-                OnStatusChanged?.Invoke("Disconnnected.");
+                OnStatusChanged?.Invoke("Disconnected.");
                 break;
         }
     }
